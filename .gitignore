@@ -1,0 +1,64 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+venv/
+.venv/
+
+# API keys and secrets
+**/settings.json
+**/*api_key*
+**/*secret*
+
+# Large binary outputs
+output/*.dxf
+output/*.step
+output/*.stl
+output/*.html
+output/svg_die_views/
+output/*.png
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# IDE
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.log
+_claude/
+archive/
+__pycache__/
+tmp/
+
+# Large PDFs (keep only in D:/edge/)
+_book*.pdf
+*.pdf
+
+# TripoSR dependencies (large ML model)
+TripoSR/
+
+# Confirmed projects (personal data)
+.claude/confirmed/
+project_counter.json
+project_archive_log.json
+
+# Temp analysis scripts
+_analyze_image.py
+_batch_bk005_006.py
+_book_mappings.json
+
+# Keep the knowledge base YAML (it's the core asset)
+# knowledge_base_v3.yaml is NOT ignored
+
+# Keep example output files for reference
+!output/.gitkeep

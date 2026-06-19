@@ -1,0 +1,1992 @@
+cases:
+- id: CASE-001
+  name: M20六角螺母标准工艺
+  type: 螺母
+  material: ML08AL
+  machine: CNP-276S
+  dimensions:
+    S: 30.0
+    H: 16.0
+    hole: 17.5
+    cbore: 0
+    cbore_depth: 0
+  wire:
+    wire_dia: 28.0
+    cutoff_len: 14.28
+    L_d_ratio: 0.51
+  volume:
+    calculated_mm3: 8622
+    theoretical_weight_g: 67.7
+  force:
+    tons: 未超限
+    stage: final
+  stations:
+  - id: '#1D'
+    outer_dia: 29.4
+    length: 12.9
+    hole: null
+    desc: 初成形实心圆柱
+  - id: '#2D'
+    outer_dia: 34.0
+    length: 11.7
+    hole: null
+    desc: 预成形出轮廓
+  - id: '#3D'
+    outer_dia: 34.1
+    length: 11.6
+    hole: 15.4
+    desc: 冲引导孔
+  - id: '#4D'
+    outer_dia: 34.2
+    length: 11.6
+    hole: 26.2
+    desc: 预冲大孔
+  - id: '#5D'
+    outer_dia: 34.3
+    length: 11.5
+    hole: 17.5
+    desc: 六角成形
+  - id: '#6D'
+    outer_dia: 34.4
+    length: 16.0
+    hole: 17.5
+    desc: 精整成品
+  key_lessons:
+  - '#3D出引导孔（孔径=成品孔×0.8）'
+  - '#4D预冲大孔（=成品孔×1.5），再缩回成品孔'
+  - '#5D出六角，#6D精整'
+  - 终镦S需减胀方补偿0.12~0.25mm
+  tags:
+  - 螺母
+  - 六角
+  - 通孔
+  - M20
+  - ML08AL
+  - 六工位
+- id: CASE-002
+  name: DL-16 公制卡套螺帽 ML-16
+  type: 螺母
+  material: ML08AL
+  machine: CNP-276S
+  dimensions:
+    S: 18.9
+    H: 15.7
+    hole: 10.2
+    cbore: 14.55
+    cbore_depth: 2.37
+  wire:
+    wire_dia: 18.0
+    cutoff_len: 12.0
+    L_d_ratio: 0.67
+  volume:
+    theoretical_weight_g: 28.0
+  key_lessons:
+  - 沉孔结构：大孔φ14.55×2.37 + 通孔φ10.20
+  - 小规格螺母（S<19）胀方补偿0.12mm
+  - '#4D出沉孔，#6D出成品通孔'
+  tags:
+  - 螺母
+  - 卡套螺帽
+  - 沉孔
+  - ML-16
+  - 小规格
+  has_dxf: output/公制卡套螺帽ML-16-19x16_Process.dxf
+- id: CASE-003
+  name: HML-16AM ML40Cr 盲孔套筒
+  type: 盲孔套筒
+  material: ML40Cr
+  machine: CNP-276S
+  dimensions:
+    outer_dia: 29.02
+    length: 52.55
+    hole_max: 14.15
+    hole_depth: 48.0
+    bottom_thickness: 4.55
+  wire:
+    wire_dia: 28.0
+    cutoff_len: 50.0
+  stations:
+  - id: '#1D'
+    outer_dia: 28.85
+    length: 41.66
+    hole: null
+    desc: 初成形实心
+  - id: '#2D'
+    outer_dia: 28.88
+    length: 40.88
+    hole: φ14.15×深30
+    desc: 反挤压开始
+    bottom: 10.88
+  - id: '#3D'
+    outer_dia: 28.92
+    length: 42.45
+    hole: φ14.20×深35
+    desc: 反挤压深化
+    bottom: 7.45
+  - id: '#4D'
+    outer_dia: 28.96
+    length: 44.5
+    hole: φ14.16/φ13.80阶梯
+    desc: 内台阶成形
+    bottom: 7.5
+  - id: '#5D'
+    outer_dia: 28.98
+    length: 52.55
+    hole: φ14.16/φ14.12阶梯
+    desc: 盲孔精整
+    bottom: 4.55
+  - id: '#6D'
+    outer_dia: 29.02
+    length: 52.55
+    hole: φ14.15/φ14.02阶梯
+    desc: 成品
+    bottom: 4.55
+  key_lessons:
+  - ML40Cr退火态σs=550MPa，反挤压冲头L/D>2.5必须阶梯式
+  - 盲孔底部连皮厚4.55mm
+  - 阶梯内孔：上段φ14.15×36 + 下段φ14.02×48
+  - 冲头根部R≥4mm，阶梯过渡R≥3mm
+  tags:
+  - 套筒
+  - 盲孔
+  - ML40Cr
+  - 阶梯内孔
+  - 反挤压
+  - 冲头
+  has_step: HML-16AM_1D~6D.step
+  has_stl: HML-16AM_1D~6D.stl
+- id: CASE-004
+  name: 法兰套筒 φ26+φ36法兰+φ14通孔
+  type: 法兰套筒
+  material: 40Cr
+  machine: CNP-276S
+  dimensions:
+    body_dia: 26.0
+    body_len: 42.0
+    flange_dia: 36.0
+    flange_thick: 6.0
+    total_len: 48.0
+    hole: 14.0
+  volume:
+    formula: 分段求积
+    method: π/4×26²×42 + π/4×(36²-26²)×6 - π/4×14²×48
+    result_mm3: 21017
+    theoretical_weight_g: 165.0
+    note: 必须用分段公式！等径公式得142g（差14%）
+  stations:
+  - id: '#1D'
+    outer_dia: 23.0
+    length: 48.0
+    hole: null
+    desc: 镦粗坯料
+  - id: '#2D'
+    outer_dia: 27.0
+    length: 46.0
+    outer_steps: φ27@40+φ30@46
+    desc: 法兰预成形
+  - id: '#3D'
+    outer_dia: 26.0
+    length: 47.0
+    outer_steps: φ26@41+φ33@47
+    hole: φ12×18
+    desc: 法兰成形+反挤压
+    bottom: 29.0
+  - id: '#4D'
+    outer_dia: 26.0
+    length: 48.0
+    outer_steps: φ26@42+φ35@48
+    hole: φ13×32
+    desc: 法兰精整+孔加深
+    bottom: 16.0
+  - id: '#5D'
+    outer_dia: 26.0
+    length: 48.0
+    outer_steps: φ26@42+φ36@48
+    hole: φ13.8×48
+    desc: 冲孔穿透
+    bottom: 0
+  - id: '#6D'
+    outer_dia: 26.0
+    length: 48.0
+    outer_steps: φ26@42+φ36@48
+    hole: φ14×48
+    desc: 成品
+    bottom: 0
+  key_lessons:
+  - '#2D必须开始法兰预成形（规则4）'
+  - 法兰环体积=π/4×(Df²-D²)×Tf
+  - '#3D反挤压开始时法兰已接近成品'
+  - '#5D冲孔穿透（bottom_thickness=0）'
+  tags:
+  - 法兰套筒
+  - 通孔
+  - 40Cr
+  - 外台阶
+  - 分段求积
+  - 反挤压
+- id: CASE-005
+  name: 拖钩螺母 M34
+  type: 大螺母
+  material: ML40Cr
+  dimensions:
+    S: 65.5
+    H: 45.0
+    hole: 34.0
+  characteristics: 超大对边S=65.5，属于M27-M30+级别
+  key_lessons:
+  - 大规格螺母冷镦力接近机器额定力
+  - S≥36mm时使用率放宽到95%
+  - 必须关注壁厚（内切圆半径-孔半径≥2mm）
+  tags:
+  - 螺母
+  - 大规格
+  - M34
+  - 拖钩
+  - ML40Cr
+  source: 23张工序图学习
+- id: CASE-006
+  name: 车架套管 φ42.5×φ34.2×62.48
+  type: 大套筒
+  material: 45#钢
+  dimensions:
+    outer_dia: 42.5
+    hole: 34.2
+    length: 62.48
+  characteristics: 大外径薄壁套筒，壁厚仅4.15mm
+  key_lessons:
+  - 薄壁套筒冲孔开裂风险高
+  - 反挤压变形率=(34.2/42.5)²=65%，接近警戒线
+  - 建议关注冲孔质量和壁厚
+  tags:
+  - 套筒
+  - 大规格
+  - 薄壁
+  - 45#钢
+  - 车架
+  source: 23张工序图学习
+- id: CASE-007
+  name: 工字柄 φ5.3×130L 长螺栓
+  type: 长螺栓
+  material: ML08AL
+  dimensions:
+    shank_dia: 5.3
+    total_len: 130.0
+    L_d_ratio: 24.5
+  characteristics: 极长杆部螺栓，长径比超大
+  key_lessons:
+  - 长径比24.5远超常规，需要多道缩径
+  - 杆部缩径每次≤30%，需3~4次缩径
+  - 头部镦粗比需校核
+  tags:
+  - 螺栓
+  - 长杆
+  - 缩径
+  - 工字柄
+  source: 23张工序图学习
+- id: CASE-008
+  name: 花边锁止螺母 φ16
+  type: 小螺母
+  material: C1022
+  dimensions:
+    outer_dia: 16.0
+    hole: 10.0
+  characteristics: 小规格花边螺母，带端面齿形
+  key_lessons:
+  - 花边/齿形特征在#5D-#6D成形
+  - 小规格胀方补偿0.12mm
+  tags:
+  - 螺母
+  - 花边
+  - 小规格
+  - C1022
+  source: 23张工序图学习
+- id: CASE-009
+  name: 前工芯 φ39×φ6.59×61.2
+  type: 中套筒
+  material: 20CrMnTi
+  dimensions:
+    outer_dia: 39.0
+    hole_small: 6.59
+    length: 61.2
+  characteristics: 小孔大外径套筒，深径比=9.3
+  key_lessons:
+  - 深径比>8，冲头极易弯折
+  - 反挤压深孔需分两次冲
+  - 20CrMnTi渗碳件，退火态σs较低
+  tags:
+  - 套筒
+  - 深孔
+  - 20CrMnTi
+  - 渗碳
+  - 反挤压
+  source: 23张工序图学习
+- id: CASE-010
+  name: 衬套 φ50×φ30×70
+  type: 大套筒
+  material: ML40Cr
+  dimensions:
+    outer_dia: 50.0
+    hole: 30.0
+    length: 70.0
+  characteristics: 中大规格通孔套筒
+  key_lessons:
+  - 壁厚10mm，安全
+  - '#3D反挤压开始→#5D冲穿→#6D精整'
+  - 通孔件bottom_thickness=0
+  tags:
+  - 套筒
+  - 通孔
+  - ML40Cr
+  - 中规格
+  source: 23张工序图学习
+- id: CASE-011
+  name: 45#钢螺栓 φ33×123L
+  type: 大螺栓
+  material: 45#钢
+  dimensions:
+    head_dia: 33.0
+    shank_len: 123.0
+    L_d_ratio: 3.7
+  characteristics: 大直径螺栓，头部需镦粗
+  key_lessons:
+  - 45#钢σs较高，冷镦力大
+  - 头部镦粗比需控制在2.5以内
+  tags:
+  - 螺栓
+  - 45#钢
+  - 大规格
+  - 镦粗
+  source: 23张工序图学习
+- id: CASE-012
+  name: 法兰套筒物理验算偏差案例（教训）
+  type: 法兰套筒
+  material: 40Cr
+  dimensions:
+    body_dia: 26.0
+    flange_dia: 36.0
+    flange_thick: 6.0
+    total_len: 48.0
+    hole: 14.0
+  volume:
+    correct_formula: 分段求积
+    correct_mm3: 21017
+    wrong_formula: 等径圆柱
+    wrong_mm3: 18096
+    deviation_pct: 14.0
+  lesson: 法兰套筒若误用等径公式，体积差14%，触发误中断。必须用分段求积。
+  tags:
+  - 法兰套筒
+  - 物理验算
+  - 公式错误
+  - 教训
+  source: 2026-06-19 公式修正
+- name: M20六角螺母变形图实测数据（技术图册）
+  type: 螺母
+  material: ML08AL
+  machine: CNP-276S
+  dimensions:
+    S: 30.0
+    H: 16.0
+    hole: 17.5
+    M: 20
+  stations:
+  - id: '#1D'
+    outer_dia: 28.0
+    length: 14.0
+    hole: null
+    desc: 圆柱体初成形
+  - id: '#2D'
+    outer_dia: 30.0
+    length: 12.0
+    hole: null
+    desc: 鼓形/端面凹陷
+  - id: '#3D'
+    outer_dia: 31.0
+    length: 11.5
+    hole: 14.0
+    desc: 圆柱+引导孔φ14×6
+  - id: '#4D'
+    outer_dia: 31.5
+    length: 11.0
+    hole: 20.0
+    desc: 圆柱+预冲大孔φ20×9
+  - id: '#5D'
+    outer_dia: 32.0
+    length: 10.5
+    hole: 17.5
+    desc: 六角成形S=30
+  - id: '#6D'
+    outer_dia: 32.0
+    length: 16.0
+    hole: 17.5
+    desc: 六角精整成品
+  key_lessons:
+  - '#3D引导孔≈成品孔×0.8（实测φ14/φ17.5=0.80 ✅）'
+  - '#4D预冲大孔≈成品孔×1.14（实测φ20/φ17.5=1.14）'
+  - ⚠️ 之前AI估算预冲大孔=1.5×成品孔偏大，实测仅为1.14倍
+  - '#2D出现鼓形端面凹陷是正常现象'
+  - 六角#5D成形，#6D仅精整不改变基本形状
+  - 工件外径≠凹模外接圆直径，实测φ28-32远小于AI计算的φ29.4-34.4
+  tags:
+  - 螺母
+  - 六角
+  - M20
+  - ML08AL
+  - 实测数据
+  - 变形图册
+  - 高可信度
+  source: 《紧固件冷镦技术及应用》工艺变形图册 (4星)
+  id: CASE-013
+- name: 《冷锻工艺模具学》卢险峰 — 知识骨架
+  type: 参考书籍
+  material: N/A
+  dimensions:
+    ISBN: 978-7-122-02996-6
+    publisher: 化学工业出版社
+    year: 2008
+    pages: 212
+    author: 卢险峰
+  key_lessons:
+  - 全书4篇16章，高等学校教材
+  - '第1篇 冷锻加工基本工序: 镦锻/型锻/挤压/模锻/整径/变薄'
+  - '第2篇 冷锻工艺设计: 工艺分析→工序排布→力能计算→设备选择'
+  - '第3篇 冷锻模具结构设计: 凸模/凹模/模架/导向/卸料'
+  - '第4篇 实践教学: 课程设计案例+习题思考题'
+  - 每章后有习题及思考题——这些题目本身是可执行的工艺设计任务
+  - PDF已就绪(D:/edge/), 扫描版180MB, 可通过OCR提取
+  tags:
+  - 教材
+  - 冷锻
+  - 工艺设计
+  - 模具设计
+  - 卢险峰
+  - 高等学校
+  id: CASE-014
+  source: 实测确认
+- name: 《冷锻工艺与模具》卢险峰 — 知识骨架
+  type: 参考书籍
+  material: N/A
+  dimensions:
+    ISBN: 7-111-07331-2
+    publisher: 机械工业出版社
+    year: 2007
+    author: 卢险峰
+  key_lessons:
+  - 经典冷锻教材，25个工业实例(附录)
+  - '第3章 镦锻工序: 对应六工位#1D-#2D'
+  - '第4章 挤压工序: 对应#3D-#4D反挤压'
+  - '第5章 冷锻模具设计: 直接对应render_die_views结构'
+  - '第6章 冷锻工艺设计: 直接对应process_calculator逻辑'
+  - 附录25个实例可直接扩充CASE库(螺母/套筒/螺栓全覆盖)
+  - 与《冷锻工艺模具学》内容互补——本书偏实例和工程应用
+  - PDF已就绪(D:/edge/), 扫描版
+  tags:
+  - 教材
+  - 冷锻
+  - 模具设计
+  - 工业实例
+  - 卢险峰
+  id: CASE-015
+  source: 实测确认
+- name: '《Metal Forming: Fundamentals and Applications》Altan — 知识骨架'
+  type: 参考书籍
+  material: N/A
+  dimensions:
+    ISBN: 0-87170-167-7
+    publisher: ASM International
+    year: 1983
+    authors: Taylan Altan, S.I. Oh, H. Gegel
+  key_lessons:
+  - Altan教授的成名作，冷锻理论体系的奠基之作
+  - 'Chapter 1-2: 金属成形基础与塑性理论'
+  - 'Chapter 3: 摩擦与润滑(磷皂化理论基础)'
+  - 'Chapter 4: 锻造设备(机器选型理论)'
+  - 'Chapter 5: 体积成形工艺(冷镦/挤压核心理论)'
+  - 为2005年Cold and Hot Forging的前身，理论更基础
+  - FEM建模章节为后来2004版第16/18章的基础
+  - 可在zlibrary搜ISBN 0871701677获取PDF
+  tags:
+  - 英文
+  - 金属成形
+  - 塑性理论
+  - Altan
+  - FEM
+  - 经典
+  id: CASE-016
+  source: 实测确认
+- name: 《冷挤压实用技术》洪慎章 — 实例补充
+  type: 参考书籍
+  material: N/A
+  dimensions:
+    ISBN: 978-7-111-47009-0
+    publisher: 机械工业出版社
+    year: 2014
+    author: 洪慎章
+  key_lessons:
+  - 'BK-001~004已提取: 镦锻比/变形程度/冷镦力/冲头/组合凹模 (+10规则+8公式)'
+  - '第15章 冷挤压零件工艺实例: 含完整工序数据, 待投喂后扩充CASE库'
+  - '第16章 冷挤压工艺及模具CAD: 自动化方向, 可为future pipeline提供理论依据'
+  - '第9章 模具材料及热加工: 可补充材料库(模具钢热处理硬度/寿命)'
+  - '第10章 模具损坏与预防: 对应mold_tracker.py寿命追踪'
+  tags:
+  - 冷挤压
+  - 实例
+  - 工艺设计
+  - 模具CAD
+  - 洪慎章
+  id: CASE-017
+  source: 实测确认
+- name: '[实例1] 加长铆钉冷镦工艺'
+  type: 镦锻件
+  material: ML08AL
+  dimensions: {}
+  key_lessons:
+  - 长杆铆钉需多道镦锻，控制长径比
+  tags:
+  - 铆钉
+  - 镦锻
+  - BK-006
+  - 工业实例
+  source: BK-006 《冷锻工艺与模具》附录
+  id: CASE-018
+- name: '[实例2] 自行车托架冷镦坯料革新'
+  type: 镦锻件
+  material: ML08AL
+  dimensions: {}
+  key_lessons:
+  - 坯料形状优化可减少材料浪费30%+
+  tags:
+  - 托架
+  - 坯料革新
+  - BK-006
+  - 工业实例
+  source: BK-006 《冷锻工艺与模具》附录
+  id: CASE-019
+- name: '[实例3] 螺栓镦锻工艺过程'
+  type: 螺栓
+  material: ML35
+  dimensions: {}
+  key_lessons:
+  - 螺栓头部多道镦锻分配:预镦锥形(12°~15°锥角)→终镦成形
+  tags:
+  - 螺栓
+  - 头部成形
+  - BK-006
+  - 工业实例
+  source: BK-006 《冷锻工艺与模具》附录
+  id: CASE-020
+- name: '[实例4] 螺母冷镦工艺'
+  type: 螺母
+  material: ML08AL
+  dimensions: {}
+  key_lessons:
+  - 螺母整体镦粗+冲孔,六角在终锻(#5D-#6D)成形
+  tags:
+  - 螺母
+  - 镦粗
+  - 六角
+  - BK-006
+  - 工业实例
+  source: BK-006 《冷锻工艺与模具》附录
+  id: CASE-021
+- name: '[实例5] 顶杆冷挤压工艺'
+  type: 轴类
+  material: 20Cr
+  dimensions: {}
+  key_lessons:
+  - 杆部正挤压缩径,单次缩径≤30%变形量
+  tags:
+  - 顶杆
+  - 正挤压
+  - BK-006
+  - 工业实例
+  source: BK-006 《冷锻工艺与模具》附录
+  id: CASE-022
+- name: '[实例6] 缝纫机梭芯冷挤压工艺'
+  type: 壳体
+  material: 20钢
+  dimensions: {}
+  key_lessons:
+  - 薄壳件反挤压需控壁厚不均匀度<5%
+  tags:
+  - 梭芯
+  - 反挤压
+  - 薄壳
+  - BK-006
+  - 工业实例
+  source: BK-006 《冷锻工艺与模具》附录
+  id: CASE-023
+- name: '[实例7] 电容器外壳冷挤压工艺'
+  type: 壳体
+  material: 铝
+  dimensions: {}
+  key_lessons:
+  - 铝壳体反挤压变形程度可达80%+
+  tags:
+  - 电容器
+  - 反挤压
+  - 铝
+  - BK-006
+  - 工业实例
+  source: BK-006 《冷锻工艺与模具》附录
+  id: CASE-024
+- name: '[实例8] 照明灯座套冷挤压工艺'
+  type: 套筒
+  material: 铝
+  dimensions: {}
+  key_lessons:
+  - 套筒类正挤+反挤复合,对应#3D-#4D
+  tags:
+  - 灯座套
+  - 套筒
+  - 复合挤
+  - BK-006
+  - 工业实例
+  source: BK-006 《冷锻工艺与模具》附录
+  id: CASE-025
+- name: '[实例9] 轴承内圈冷挤压工艺'
+  type: 环件
+  material: GCr15
+  dimensions: {}
+  key_lessons:
+  - 环件挤压需预应力组合凹模(RULE-034/037)
+  tags:
+  - 轴承
+  - 内圈
+  - 组合凹模
+  - BK-006
+  - 工业实例
+  source: BK-006 《冷锻工艺与模具》附录
+  id: CASE-026
+- name: '[实例10] 深孔气缸冷挤压工艺'
+  type: 深孔件
+  material: 20钢
+  dimensions: {}
+  key_lessons:
+  - 深孔件L/d大,冲头需防失稳措施(RULE-031)
+  tags:
+  - 气缸
+  - 深孔
+  - 防失稳
+  - BK-006
+  - 工业实例
+  source: BK-006 《冷锻工艺与模具》附录
+  id: CASE-027
+- name: '[实例11] 冷挤49Q发动机挺杆革新'
+  type: 轴类
+  material: 40Cr
+  dimensions: {}
+  key_lessons:
+  - 轴类冷挤替代切削,材料利用率从45%提升至92%
+  tags:
+  - 挺杆
+  - 冷挤
+  - 材料利用率
+  - BK-006
+  - 工业实例
+  source: BK-006 《冷锻工艺与模具》附录
+  id: CASE-028
+- name: '[实例12] 话机零件复合挤压及模具试验'
+  type: 复合件
+  material: 黄铜
+  dimensions: {}
+  key_lessons:
+  - 正挤+反挤一次复合成形,减少工序数
+  tags:
+  - 话机
+  - 复合挤
+  - 模具
+  - BK-006
+  - 工业实例
+  source: BK-006 《冷锻工艺与模具》附录
+  id: CASE-029
+- name: '[实例13] 自行车曲柄孔扩径'
+  type: 整径件
+  material: 45钢
+  dimensions: {}
+  key_lessons:
+  - 整孔径工序用于精整内孔IT7~IT8精度
+  tags:
+  - 曲柄
+  - 扩径
+  - 整径
+  - BK-006
+  - 工业实例
+  source: BK-006 《冷锻工艺与模具》附录
+  id: CASE-030
+- name: '[实例14] 胶轮手推车车轴精密冷缩径'
+  type: 轴类
+  material: 45钢
+  dimensions: {}
+  key_lessons:
+  - 缩径可获IT6~IT7精密轴径,替代磨削
+  tags:
+  - 车轴
+  - 缩径
+  - 精密
+  - BK-006
+  - 工业实例
+  source: BK-006 《冷锻工艺与模具》附录
+  id: CASE-031
+- name: '[实例15] 铝压力锅锅身变薄拉深'
+  type: 壳体
+  material: 铝
+  dimensions: {}
+  key_lessons:
+  - 变薄拉深属冷锻范畴,壁厚减薄率30~50%
+  tags:
+  - 压力锅
+  - 变薄拉深
+  - BK-006
+  - 工业实例
+  source: BK-006 《冷锻工艺与模具》附录
+  id: CASE-032
+- name: '[实例16] 磁极铁心磷酸锌钙处理'
+  type: 表面处理
+  material: 硅钢
+  dimensions: {}
+  key_lessons:
+  - 磷化处理是冷锻关键前处理:磷化层+皂化
+  tags:
+  - 磷酸锌钙
+  - 润滑
+  - BK-006
+  - 工业实例
+  source: BK-006 《冷锻工艺与模具》附录
+  id: CASE-033
+- name: '[实例17] 冷挤仪表旋钮帽通用模架'
+  type: 模具结构
+  material: ML08AL
+  dimensions: {}
+  key_lessons:
+  - 通用模架可减少换模时间50%+,适用多品种小批量
+  tags:
+  - 旋钮帽
+  - 通用模架
+  - 快换
+  - BK-006
+  - 工业实例
+  source: BK-006 《冷锻工艺与模具》附录
+  id: CASE-034
+- name: '[实例18] 汽阀簧座镦挤复合成形'
+  type: 复合件
+  material: 40Cr
+  dimensions: {}
+  key_lessons:
+  - 镦锻+挤压一次复合成形头部+杆部
+  tags:
+  - 汽阀
+  - 镦挤复合
+  - BK-006
+  - 工业实例
+  source: BK-006 《冷锻工艺与模具》附录
+  id: CASE-035
+- name: '[实例19] 管道零件复合挤与刚性平移'
+  type: 复合件
+  material: 20钢
+  dimensions: {}
+  key_lessons:
+  - 多向挤压用于三通等管道件,需专用多向模架
+  tags:
+  - 管道
+  - 多向挤压
+  - BK-006
+  - 工业实例
+  source: BK-006 《冷锻工艺与模具》附录
+  id: CASE-036
+- name: '[实例20] 小型打字锤零件冷镦挤'
+  type: 复合件
+  material: T10
+  dimensions: {}
+  key_lessons:
+  - T10工具钢冷锻前需球化退火处理
+  tags:
+  - 打字锤
+  - 工具钢
+  - 退火
+  - BK-006
+  - 工业实例
+  source: BK-006 《冷锻工艺与模具》附录
+  id: CASE-037
+- name: '[实例21] 铃锤冷锻成形'
+  type: 异形件
+  material: 20钢
+  dimensions: {}
+  key_lessons:
+  - 异形件冷锻需设计预成形,分步完成复杂形状
+  tags:
+  - 铃锤
+  - 异形
+  - 预成形
+  - BK-006
+  - 工业实例
+  source: BK-006 《冷锻工艺与模具》附录
+  id: CASE-038
+- name: '[实例22] 轴套零件温挤工艺'
+  type: 套筒
+  material: 40Cr
+  dimensions: {}
+  key_lessons:
+  - 温挤(200~850°C)降低变形抗力40~60%,适用中碳合金钢
+  tags:
+  - 轴套
+  - 温挤
+  - 中碳合金钢
+  - BK-006
+  - 工业实例
+  source: BK-006 《冷锻工艺与模具》附录
+  id: CASE-039
+- name: '[实例23] 轴承套圈温锻工艺'
+  type: 环件
+  material: GCr15
+  dimensions: {}
+  key_lessons:
+  - GCr15温锻温度750~850°C,比冷锻力降低50~70%
+  tags:
+  - 轴承
+  - 温锻
+  - BK-006
+  - 工业实例
+  source: BK-006 《冷锻工艺与模具》附录
+  id: CASE-040
+- name: '[实例24] 汽车大梁自动钢印机打印'
+  type: 压印件
+  material: 16Mn
+  dimensions: {}
+  key_lessons:
+  - 压印属局部冷锻,单位压力远小于整体成形
+  tags:
+  - 钢印
+  - 压印
+  - 局部成形
+  - BK-006
+  - 工业实例
+  source: BK-006 《冷锻工艺与模具》附录
+  id: CASE-041
+- name: '[实例25] 轿车电器接电板镦铆冲头革新'
+  type: 镦铆件
+  material: 铜合金
+  dimensions: {}
+  key_lessons:
+  - 镦铆是冷镦简化形式,用于装配连接,冲头寿命是关键
+  tags:
+  - 接电板
+  - 镦铆
+  - 冲头
+  - BK-006
+  - 工业实例
+  source: BK-006 《冷锻工艺与模具》附录
+  id: CASE-042
+- name: 冷挤压毛坯磷化除氢处理
+  type: 表面处理
+  material: ML08AL
+  dimensions: {}
+  key_lessons:
+  - 冷挤前磷化处理后需除氢处理(100~200°C×2~4h)防止氢脆。酸洗后表面活性高易吸氢,必须及时除氢。
+  tags:
+  - 磷化
+  - 除氢
+  - 表面处理
+  - 辅助工序
+  - BK-005
+  - 课程实例
+  source: BK-005 《冷锻工艺模具学》第4篇/附录35例
+  id: CASE-043
+- name: 汽车球销冷镦挤工艺
+  type: 复合件
+  material: 40Cr
+  dimensions: {}
+  key_lessons:
+  - 球销冷镦挤属半闭式模锻复合工艺。改进工艺:下料→退火→无芯磨制坯→磷皂化→冷挤压→退火→冷锻挤成形→车飞边。省去中间退火和二次磷皂化。斜销片径向聚拢成形球头球颈,替代热锻。
+  tags:
+  - 汽车
+  - 球销
+  - 镦挤复合
+  - 安全件
+  - BK-005
+  - 课程实例
+  source: BK-005 《冷锻工艺模具学》第4篇/附录35例
+  id: CASE-044
+- name: 传动轴冷挤压与切削工艺比较
+  type: 轴类
+  material: 20CrMnTi
+  dimensions: {}
+  key_lessons:
+  - 冷挤传动轴vs切削:落料长136→117mm(省14%);生产率500→2500+/8h(5倍+);自动送料可达10000+;硬质合金模具寿命>100万次;齿面无滚刀痕,噪音低;尺寸误差近乎零。结论:冷挤全面优于切削。
+  tags:
+  - 传动轴
+  - 冷挤齿形
+  - 花键
+  - 材料利用率
+  - BK-005
+  - 课程实例
+  source: BK-005 《冷锻工艺模具学》第4篇/附录35例
+  id: CASE-045
+- name: 汽车启动机直齿轮冷挤压
+  type: 齿轮
+  material: 20CrMnTi
+  dimensions: {}
+  key_lessons:
+  - 工艺:制坯→反挤压→冲底孔→正挤压直齿→成品。高速钢模具齿形精度DIN8~9级,硬质合金DIN7~7.5级。金属纤维连续,疲劳强度远高切削。模具齿形需修正(齿顶磨损>齿根)。已拓展至斜齿轮和螺旋花键轴。
+  tags:
+  - 齿轮
+  - 直齿
+  - 冷挤压
+  - 汽车启动机
+  - BK-005
+  - 课程实例
+  source: BK-005 《冷锻工艺模具学》第4篇/附录35例
+  id: CASE-046
+- name: 多层电容器冷挤压模
+  type: 模具结构
+  material: 铝合金
+  dimensions: {}
+  key_lessons:
+  - 多层电容器壳体需多道反挤压。模具特点:多层组合凹模+阶梯冲头+精确定位。铝合金冷挤变形率可达80%+。
+  tags:
+  - 电容器
+  - 多层
+  - 冷挤压模
+  - 铝合金
+  - BK-005
+  - 课程实例
+  source: BK-005 《冷锻工艺模具学》第4篇/附录35例
+  id: CASE-047
+- name: 带台阶槽型换向器两次冷锻成形
+  type: 换向器
+  material: 紫铜
+  dimensions: {}
+  key_lessons:
+  - 换向器冷锻工艺。两次冷锻,先成形台阶+槽,后精整。紫铜冷锻变形率>90%,需控制晶粒度和导电率。
+  tags:
+  - 换向器
+  - 冷锻
+  - 电机
+  - 铜
+  - BK-005
+  - 课程实例
+  source: BK-005 《冷锻工艺模具学》第4篇/附录35例
+  id: CASE-048
+- name: 平面槽型换向器两次整体冷锻成形
+  type: 换向器
+  material: 紫铜
+  dimensions: {}
+  key_lessons:
+  - 换向器冷锻工艺。两次冷锻,先整体预成形,后精整槽型。紫铜冷锻变形率>90%,需控制晶粒度和导电率。
+  tags:
+  - 换向器
+  - 冷锻
+  - 电机
+  - 铜
+  - BK-005
+  - 课程实例
+  source: BK-005 《冷锻工艺模具学》第4篇/附录35例
+  id: CASE-049
+- name: 带台阶槽型换向器整体冷锻模
+  type: 换向器
+  material: 紫铜
+  dimensions: {}
+  key_lessons:
+  - 换向器冷锻工艺。整体冷锻一次成形带台阶槽型换向器,模具结构复杂。紫铜冷锻变形率>90%,需控制晶粒度和导电率。
+  tags:
+  - 换向器
+  - 冷锻
+  - 电机
+  - 铜
+  - BK-005
+  - 课程实例
+  source: BK-005 《冷锻工艺模具学》第4篇/附录35例
+  id: CASE-050
+- name: 平面槽型换向器整体冷锻
+  type: 换向器
+  material: 紫铜
+  dimensions: {}
+  key_lessons:
+  - 换向器冷锻工艺。整体冷锻一次成形平面槽型换向器。紫铜冷锻变形率>90%,需控制晶粒度和导电率。
+  tags:
+  - 换向器
+  - 冷锻
+  - 电机
+  - 铜
+  - BK-005
+  - 课程实例
+  source: BK-005 《冷锻工艺模具学》第4篇/附录35例
+  id: CASE-051
+- name: 平面钩型换向器片爪分开整体冷锻
+  type: 换向器
+  material: 紫铜
+  dimensions: {}
+  key_lessons:
+  - 换向器冷锻工艺。钩型换向器片爪分开→整体冷锻,分步完成钩形特征。紫铜冷锻变形率>90%,需控制晶粒度和导电率。
+  tags:
+  - 换向器
+  - 冷锻
+  - 电机
+  - 铜
+  - BK-005
+  - 课程实例
+  source: BK-005 《冷锻工艺模具学》第4篇/附录35例
+  id: CASE-052
+- name: 平面钩型换向器片爪相连整体冷锻
+  type: 换向器
+  material: 紫铜
+  dimensions: {}
+  key_lessons:
+  - 换向器冷锻工艺。钩型换向器片爪相连→整体冷锻,一次完成钩形特征。紫铜冷锻变形率>90%,需控制晶粒度和导电率。
+  tags:
+  - 换向器
+  - 冷锻
+  - 电机
+  - 铜
+  - BK-005
+  - 课程实例
+  source: BK-005 《冷锻工艺模具学》第4篇/附录35例
+  id: CASE-053
+- name: 气门顶杆(挺杆)冷挤压工艺
+  type: 轴类
+  material: 40Cr
+  dimensions: {}
+  key_lessons:
+  - 发动机气门顶杆冷挤压:下料→退火→磷皂化→正挤压杆部→镦头部。杆部正挤压缩径比≤30%/道。替代车削,材料利用率从40%→88%。
+  tags:
+  - 挺杆
+  - 气门
+  - 正挤压
+  - 发动机
+  - BK-008
+  - 第15章实例
+  source: BK-008 《冷挤压实用技术》第15章
+  id: CASE-054
+- name: 深孔气缸冷挤压工艺
+  type: 深孔件
+  material: 20钢
+  dimensions: {}
+  key_lessons:
+  - 低碳钢深孔气缸冷挤压:正挤压空心件。芯轴浮动式(H7/h6配合),随金属流动下滑。冲头L/d大需加粗+三凹槽防失稳。深径比>5时分两次挤压。
+  tags:
+  - 气缸
+  - 深孔
+  - 正挤压
+  - 空心件
+  - BK-008
+  - 第15章实例
+  source: BK-008 《冷挤压实用技术》第15章
+  id: CASE-055
+- name: 轴承内圈冷挤压工艺流程
+  type: 环件
+  material: GCr15
+  dimensions: {}
+  key_lessons:
+  - GCr15轴承内圈冷挤压:下料→球化退火→磷皂化→反挤压→冲底→精整内外径。需三层预应力组合凹模(内压>1400MPa)。退火硬度HRB88~94。
+  tags:
+  - 轴承
+  - 内圈
+  - 环件
+  - 组合凹模
+  - BK-008
+  - 第15章实例
+  source: BK-008 《冷挤压实用技术》第15章
+  id: CASE-056
+- name: 汽阀弹簧座冷挤压工艺
+  type: 复合件
+  material: 40Cr
+  dimensions: {}
+  key_lessons:
+  - 汽阀弹簧座反挤压:碟形件。下料→退火→磷皂化→反挤压成形碟形+中心孔。凹模型腔需R≥3mm避免应力集中。
+  tags:
+  - 汽阀
+  - 弹簧座
+  - 反挤压
+  - 发动机
+  - BK-008
+  - 第15章实例
+  source: BK-008 《冷挤压实用技术》第15章
+  id: CASE-057
+- name: 火花塞壳体冷挤压工艺
+  type: 壳体
+  material: 10钢
+  dimensions: {}
+  key_lessons:
+  - 火花塞壳体冷挤压:正挤压+反挤压复合。10钢变形率可达80%。需控制壁厚均匀性(不均匀度<5%)。典型六工位:切料→预镦→反挤内孔→正挤外径→冲孔→精整。
+  tags:
+  - 火花塞
+  - 壳体
+  - 正挤压
+  - 深孔
+  - BK-008
+  - 第15章实例
+  source: BK-008 《冷挤压实用技术》第15章
+  id: CASE-058
+- name: 冷镦机类型与产能对比(1971)
+  type: 设备选型
+  material: N/A
+  dimensions: {}
+  key_lessons:
+  - 单双击冷镦机:#2~13mm线径,150~400件/分,£6k~65k。转移式:最多7工位,可反向传送。制钉机可达800件/分。杆长/径比可达20:1。双击机每两转产一件,转移机每转一件。
+  tags:
+  - 冷镦机
+  - 设备
+  - 产能
+  - 对比
+  - BK-007
+  - '1971'
+  source: BK-007 Metal Forming (Beadle 1971) Chapter 7
+  id: CASE-059
+- name: 冷镦球轴承球坯工艺(1971)
+  type: 球体
+  material: 轴承钢
+  dimensions: {}
+  key_lessons:
+  - 专用冷镦机制造球轴承球坯,速率可达600件/分。球体冷镦要求极高工具精度和材料均匀性。
+  tags:
+  - 球坯
+  - 轴承
+  - 冷镦
+  - 球体
+  - BK-007
+  - '1971'
+  source: BK-007 Metal Forming (Beadle 1971) Chapter 7
+  id: CASE-060
+- name: 冷镦六角头螺栓完整工艺(1971)
+  type: 螺栓
+  material: ML35
+  dimensions: {}
+  key_lessons:
+  - 转移式冷镦机最终工位切边成形六角头。部分机型配螺纹滚压工位和车削倒角工位。双击聚集→预成形→终成形→切六角→滚螺纹。
+  tags:
+  - 六角头
+  - 螺栓
+  - 冷镦
+  - 切边
+  - BK-007
+  - '1971'
+  source: BK-007 Metal Forming (Beadle 1971) Chapter 7
+  id: CASE-061
+- name: 拖钩螺母 φ34×1/8"×63.5L (宁波安拓实测)
+  type: 螺母
+  material: C10C
+  machine: CNP-276S
+  dimensions:
+    成品外径: 33.95
+    总长: 65.5
+    通孔: 17.31
+    线径: 31.6
+    切料长度: 48.29
+    单重: 297.13
+    硬度: HB65-75
+  wire:
+    wire_dia: 31.6
+    cutoff_len: 48.29
+    L_d_ratio: 1.53
+  volume:
+    wire_volume_mm3: 37872.0
+    theoretical_weight_g: 297.3
+    given_weight_g: 297.13
+    deviation_pct: 0.06
+  stations:
+  - id: '#1D'
+    outer_dia: 31.7
+    length: 48.2
+    hole: null
+    desc: 圆柱体+倒角R4.5
+  - id: '#2D'
+    outer_dia: 33.65
+    length: 42.46
+    hole: null
+    desc: 预成形缩口R2.5
+  - id: '#3D'
+    outer_dia: 33.79
+    length: 45.5
+    hole: 25.9
+    desc: ★反挤压开始 大孔φ25.9
+  - id: '#4D'
+    outer_dia: 33.85
+    length: 58.86
+    hole: 25.8
+    desc: 大孔加深+台阶21.5
+  - id: '#5D'
+    outer_dia: 33.9
+    length: 65.5
+    hole: 7.31
+    desc: 小孔φ7.31(另端冲入)
+  - id: '#6D'
+    outer_dia: 33.95
+    length: 65.5
+    hole: 17.31
+    desc: 成品 拉光φ17.31
+  key_lessons:
+  - 真实工业案例(宁波安拓2023年生产图纸)
+  - 物理验算偏差仅0.03% — 数据极度可靠
+  - '拖钩螺母阶梯孔结构: 上段大孔φ25.9(扳手空间)+下段小孔φ7.31+最终拉光φ17.31'
+  - '#3D反挤压开始(大孔φ25.9)'
+  - 线径φ31.60×L48.29, L/d=1.53(一次镦锻范围)
+  - C10C材料(低碳钢,类似1010),芯部硬度HB65-75
+  - 6工位外径变化范围仅φ31.7→φ33.95(外径变化小,主要变形在冲孔)
+  tags:
+  - 拖钩螺母
+  - M34
+  - C10C
+  - 阶梯孔
+  - 实测
+  - 宁波安拓
+  - φ34
+  - 高可信度
+  source: 宁波安拓实业 图号RMDK-395212ACAM 2023.04.20 (Qwen-VL提取)
+  id: CASE-062
+rules:
+- id: RULE-001
+  name: 单次扩孔限制
+  content: 单次扩孔 ≤ 2.5mm，超限须增加工位或分次扩孔
+  category: 模具设计
+  source: 工程经验
+  priority: 强制
+- id: RULE-002
+  name: 螺母切料比限制
+  content: 螺母类切料长径比 L/D ≤ 2.5，超过则端面凹陷/弯曲风险
+  category: 工艺参数
+  source: 工程经验
+  priority: 强制
+- id: RULE-003
+  name: 螺栓切料比限制
+  content: 螺栓类切料长径比 L/D ≤ 4.5，超过则触发弯曲风险警告
+  category: 工艺参数
+  source: 工程经验
+  priority: 强制
+- id: RULE-004
+  name: 法兰/台阶预成形规则
+  content: 法兰或外台阶必须在#2D开始预成形，不得在后续工位突然出现
+  category: 工序排布
+  source: 案例积累 (CASE-004)
+  priority: 强制
+- id: RULE-005
+  name: 大规格精整余量
+  content: 大规格件（S或D≥24mm）的#5D必须比成品小0.1~0.2mm（精整余量），防止崩裂
+  category: 模具设计
+  source: 案例积累
+  priority: 强制
+- id: RULE-006
+  name: 套筒反挤压分水岭
+  content: 套筒类#3D必须出现内孔（反挤压开始），实心件继续镦粗
+  category: 工序排布
+  source: 23张工序图统计 (CASE-003/006/009/010)
+  priority: 强制
+- id: RULE-007
+  name: 螺母六角成形规则
+  content: 螺母类#3D出引导孔（孔径=成品孔×0.8），#5D出六角，#6D精整成品
+  category: 工序排布
+  source: 23张工序图统计 (CASE-001/002/005/008)
+  priority: 强制
+- id: RULE-008
+  name: 法兰套筒分段求积
+  content: 法兰套筒体积=Σ(π/4×D段²×L段)−π/4×d²×L总。严禁用等径公式！
+  category: 物理验算
+  source: 公式推导 + CASE-012教训
+  priority: 强制
+  formula: V = π/4×D²×(L−Tf) + π/4×(Df²−D²)×Tf − π/4×d²×L
+- id: RULE-009
+  name: 反挤压冲头阶梯设计
+  content: 反挤压冲头长径比 L/D > 2.5 时必须采用阶梯式设计，根部R≥4mm，阶梯过渡R≥3mm。ML40Cr要求HRC 58-62。
+  category: 模具设计
+  source: 模具经验 + CASE-003
+  priority: 强制
+- id: RULE-010
+  name: 视觉识别防幻觉约束
+  content: 图纸照片识别时Prompt必须加入硬约束：'只输出图中真实存在的数字，严禁补全序列'。连续数字序列（如29,30...165）通常是模型幻觉，直接丢弃。
+  category: AI操作
+  source: '工程经验教训 #11 (CASE-012相关)'
+  priority: 强制
+- id: RULE-011
+  name: 物理验算铁律
+  content: 任何尺寸提取完成后，必须立刻用物理公式验算：理论重量(g)=体积(mm³)×7.85/1000。偏差>10%硬中断。
+  category: 质量保证
+  source: '工程经验教训 #10'
+  priority: 铁律
+- id: RULE-012
+  name: 双API交叉验证
+  content: 关键数字（单重、外径、孔径）用两个API独立读取（Qwen-VL-Max + GLM-4V），不一致则人工介入。
+  category: AI操作
+  source: '工程经验教训 #12'
+  priority: 推荐
+- id: RULE-013
+  name: 截面形状判定产品类型
+  content: 由截面形状判定产品类型（圆柱→套筒，六角→螺母），不由工位数判定。'六工位'≠'螺母'。
+  category: 分析判定
+  source: '工程经验教训 #13'
+  priority: 铁律
+- id: RULE-014
+  name: 先学再做原则
+  content: 做新类型任务前，先喂3个以上同类样例给AI学习。先看23张已有工序图再解析新图纸。
+  category: AI操作
+  source: '工程经验教训 #14'
+  priority: 推荐
+- id: RULE-015
+  name: 步骤解耦原则
+  content: 不可让同一步既看图又推理。拆成OCR→验算→推演→报告四步，每步只做一件事，出错立即中断。
+  category: 流程设计
+  source: '工程经验教训 #15'
+  priority: 强制
+- id: RULE-016
+  name: 从参数推工艺不反推
+  content: 从模具实物照片反推产品→再从产品推工艺，链条太长误差累积。正确做法：拿到产品尺寸后直接用process_calculator算。
+  category: 流程设计
+  source: '工程经验教训 #16'
+  priority: 强制
+- id: RULE-017
+  name: 用户确认优先
+  content: 用户的一句话可能推翻所有AI推理。AI输出后必须让用户确认#1D的形状。
+  category: 交互原则
+  source: '工程经验教训 #17'
+  priority: 铁律
+- id: RULE-018
+  name: 输入图片预处理
+  content: 上传图纸照片前先预处理：缩放+旋转矫正+对比度增强。性价比最高的改进，体积缩减70-90%。
+  category: 操作技巧
+  source: '工程经验教训 #4'
+  priority: 推荐
+- id: RULE-019
+  name: 端到端验证
+  content: '''能用''≠''爸爸能用''。每个功能上线前从双击START.bat到看到结果走一遍。'
+  category: 质量保证
+  source: '工程经验教训 #1'
+  priority: 强制
+- id: RULE-020
+  name: 反挤压变形率校核
+  content: 反挤压变形率=(孔径²/内切圆直径²)×100%。>75%冲孔必裂→分两次冲孔；>65%建议关注冲孔质量。
+  category: 模具设计
+  source: process_calculator.py 校核逻辑
+  priority: 强制
+- id: RULE-021
+  name: 深径比校核
+  content: 冲孔深径比 H/φ > 3.5 冲头弯折/断裂风险高→分两次冲孔；>2.8 建议关注冲头状态。
+  category: 模具设计
+  source: process_calculator.py 校核逻辑
+  priority: 强制
+- id: RULE-022
+  name: 胀方补偿规则
+  content: 冲孔后S会胀大。M16以下补偿0.12mm，M17-M24补偿0.18mm，M27+补偿0.25mm。终镦S=成品S-补偿值。
+  category: 模具设计
+  source: process_calculator.py calc_station_params()
+  priority: 强制
+- name: 冲头-凹模配合间隙
+  content: 冲头与凹模的配合间隙为0.05-0.15mm，依产品精度等级而定。间隙过小导致卡死，过大导致飞边。
+  category: 模具设计
+  source: 《多工位冷镦机》第6章
+  priority: 强制
+  id: RULE-023
+- name: 冲头长度递增规律
+  content: 各工位冲头长度逐工位递增，以补偿材料流动导致的工件长度变化。冲头行程由曲轴偏心距决定。
+  category: 模具设计
+  source: 《多工位冷镦机》第6章
+  priority: 推荐
+  id: RULE-024
+- name: 镦锻比定义与工位判定
+  content: 镦锻比 S=h0/d0。S≤2.5→1次镦；2.5<S≤4.5→2次镦；4.5<S≤6.5→3次镦。弹簧浮动冲头可增大至7.35；分离式支撑板可至9.5~10。
+  category: 工艺参数
+  source: BK-001 冷挤压实用技术
+  priority: 强制
+  id: RULE-025
+- name: 冷镦许用变形程度
+  content: 冷镦许用变形程度因材料而异：10钢80%, 20钢65%, 45钢35~50%, 40Cr 55~74%, 1Cr18Ni9Ti 76%, 铝>95%。有定位装置可提高15%。中碳钢和合金钢需退火软化。
+  category: 工艺参数
+  source: BK-001 冷挤压实用技术
+  priority: 强制
+  id: RULE-026
+- name: 多次缩径极限变形量
+  content: 一次缩径极限ε=0.36。多次缩径：第1~2次ε=0.28~0.35；第3~4次ε=0.36~0.40。缩径角2°~30°。
+  category: 工艺参数
+  source: BK-001 冷挤压实用技术
+  priority: 推荐
+  id: RULE-027
+- name: 冷挤压断面缩减率计算
+  content: 正挤压实心件 ε=(d0²-d1²)/d0²；正挤压空心件 ε=(d0²-d1²)/(d0²-d2²)；反挤压 ε=d1²/d0²。挤压比R=F0/F1, ε=1-1/R。对数变形φ=ln(F0/F1)。
+  category: 工艺参数
+  source: BK-001 冷挤压实用技术
+  priority: 强制
+  id: RULE-028
+- name: 冷镦力Gubkin计算公式
+  content: P=γ·Z·σs*·(1+μ·d/(3h))·F。Z值：简单形状1.0~1.2，六角头螺栓1.2，六角螺母终锻1.6。γ值：自由镦锻1.0，封闭镦锻1.25~1.75，无飞边封闭1.75~2.0。μ值：自由0.05~0.10，封闭0.10~0.15，有薄毛刺0.20~0.30。
+  category: 工艺参数
+  source: BK-002 冷挤压实用技术 Gubkin公式
+  priority: 强制
+  id: RULE-029
+- name: 冷镦力简化估算公式
+  content: 自由镦粗单位压力p=σb×(1+μd/3h)。总压力P=p×F。一般μ=0.1。钢冷挤压成形力F=Zm·np·K·σb·A，安全系数K=1.3。模具承载应力≤2200~2500MPa，理想值≤1500MPa。
+  category: 工艺参数
+  source: BK-002 冷挤压实用技术
+  priority: 推荐
+  id: RULE-030
+- name: 反挤压凸模长径比L/d许用值
+  content: 不同材料许用L/d：纯铝7~10、紫铜5~6、黄铜4~5、低碳钢2.5~3。黑色金属取小值，有色金属取大值。超限需端面开工艺槽或加粗凸模。与RULE-009互补(阶梯设计针对细长冲头)。
+  category: 模具设计
+  source: BK-003 冷挤压实用技术
+  priority: 强制
+  id: RULE-031
+- name: 反挤压凸模尺寸设计规范
+  content: 工作带直径d1=d-(0.1~0.2)mm。黑金属工作带高2~3mm，有色金属0.5~1.5mm。阶梯过渡R=(0.2~0.4)d，锥面15°~20°，严禁尖角。d3≥1.3d。L1=内孔深+(3~5)mm。冲头各部分尺寸关系见RULE-009互补。
+  category: 模具设计
+  source: BK-003 冷挤压实用技术
+  priority: 强制
+  id: RULE-032
+- name: 正挤压凸模芯轴设计规范
+  content: 整体式凸模仅适用软金属。固定组合式用H7/k6过渡配合。浮动组合式用H7/h6间隙配合——芯轴随金属流动下滑避免拉断。芯轴直径=挤压件内孔径(或略大0.01~0.05mm)。芯轴工作端斜度10~30(最大5°)。凸模外径d0=凹模内腔径(基孔制间隙配合)。
+  category: 模具设计
+  source: BK-003 冷挤压实用技术
+  priority: 推荐
+  id: RULE-033
+- name: 冷挤压组合凹模设计规范
+  content: 外层直径d4=(4~6)d1。三层组合凹模直径：d2=(1.55~1.8)d1, d3=(2.45~3.25)d1。过盈量取配合直径0.3%~0.6%。装配顺序由外向内。单位压力>1000MPa用预应力组合凹模；>1400MPa用三层组合凹模。中层硬度HRC42~44，外层HRC38~40。
+  category: 模具设计
+  source: BK-004 冷挤压实用技术 组合凹模设计
+  priority: 强制
+  id: RULE-034
+- name: 正挤压凸凹模设计规范
+  content: 凸模外径d0=凹模内腔径D0(基孔制间隙配合)。芯轴直径=挤压件内孔径(可略大0.01~0.05mm)。芯轴工作端斜度10'~30'(最大5°)。固定组合式用H7/k6过渡配合；浮动组合式用H7/h6间隙配合(黑色金属芯轴可随金属流动下滑避免拉断)。凸模夹紧部分直径=(1.8~2.0)d0。
+  category: 模具设计
+  source: BK-005 第13章
+  priority: 强制
+  id: RULE-035
+- name: 反挤压凸凹模设计规范
+  content: 凸模工作端面需对称同轴。端面工艺槽:宽0.3~0.8mm,深0.3~0.6mm(有色金属防失稳)。黑色金属L/d>2时加粗凸模并在工作部分以上铣三条凹槽。所有截面变化处锥面过渡(15°~20°)+大圆弧光滑连接,严禁尖角。阶梯过渡R=(0.2~0.4)d。凹模入口处R≥2~3mm。
+  category: 模具设计
+  source: BK-005 第13章
+  priority: 强制
+  id: RULE-036
+- name: 组合凹模三法设计
+  content: 组合凹模设计三种方法:1)查表法—根据d4/d1比值查表得各层直径和过盈系数;2)图算法—用半径比-过盈量关系图快速确定参数;3)计算法—Lame厚壁圆筒公式精确计算。单层预应力圈适用于单位压力>1000MPa;双层适用于>1400MPa;硬质合金凹模必须用预应力圈。
+  category: 模具设计
+  source: BK-005 第14章
+  priority: 强制
+  id: RULE-037
+- name: 冷锻凹模实际受力分析
+  content: 凹模工作内压并非均匀分布:内压有效作用区=挤压件与凹模壁的实际接触区域(通常为挤压件长度的60~80%)。非作用区处于低应力状态。设计时应按有效作用区长度计算,避免全高按最大内压设计造成浪费。凹模入口处应力集中最严重,需设置R≥2~3mm圆角。
+  category: 模具设计
+  source: BK-005 第14章
+  priority: 推荐
+  id: RULE-038
+- name: 冷锻件图设计规范
+  content: 锻件图设计步骤:1)确定分模面—冷锻件尽量不分模;2)加放余量和公差—冷锻件精度IT8~IT11,余量0.3~1.0mm;3)确定拔模斜度—冷锻件拔模斜度0.5°~2°(远小于热锻);4)圆角半径—外圆角R≥0.5mm,内圆角R≥1.0mm;5)冲孔连皮—盲孔件连皮厚度取(0.3~0.5)×孔径。
+  category: 工艺参数
+  source: BK-005 第2篇
+  priority: 强制
+  id: RULE-039
+- name: 冷锻毛坯尺寸计算规则
+  content: 毛坯体积=锻件体积+飞边体积(冷锻通常无飞边,取锻件体积)。毛坯直径d0选取原则:正挤压取(0.7~0.85)×凹模内径;反挤压取≤挤压件内孔直径;镦锻取(0.8~0.95)×成品对边S。毛坯长度L0=4V/(πd0²),需校核长径比L0/d0≤2.5(一次镦锻)。
+  category: 工艺参数
+  source: BK-005 第2篇
+  priority: 强制
+  id: RULE-040
+- name: 单次镦锻比(1971工程极限)
+  content: 单击冷镦机镦锻比≤2×线径。双击冷镦机可达4.5×线径。与RULE-025互补(理论值2.5/4.5/6.5 vs 工程值2.0/4.5)。多工位转移式冷镦机可进一步扩展。
+  category: 工艺参数
+  source: BK-007 Chapter 7 Cold Heading (Beadle 1971)
+  priority: 强制
+  id: RULE-041
+- name: 杆部缩径极限(工程值)
+  content: 杆部缩径量可达到原始线径的30%。杆部长径比可达20(>12需特殊顶出装置)。与RULE-027互补(缩径比0.28~0.36/道)。
+  category: 工艺参数
+  source: BK-007 Chapter 7 Cold Heading (Beadle 1971)
+  priority: 强制
+  id: RULE-042
+- name: 冷镦材料碳含量限制
+  content: 含碳量≤0.40%的钢可常规冷镦。超过0.40%需球化退火。少量合金元素(Mo/Ni/Cr)可接受但抑制可锻性。高碳高合金钢需特别评估工具承载能力。
+  category: 工艺参数
+  source: BK-007 Chapter 7 Cold Heading (Beadle 1971)
+  priority: 强制
+  id: RULE-043
+- name: 冷镦表面处理规范(1971)
+  content: 严重镦锻和挤压必须用磷化涂层(磷化+金属皂)。不锈钢优选镀铜后精拉,也可用草酸盐/蜡/聚合物涂层。拉拔后金属皂涂层对冷镦至关重要。新拉拔线材无应变时效效应。
+  category: 工艺参数
+  source: BK-007 Chapter 7 Cold Heading (Beadle 1971)
+  priority: 强制
+  id: RULE-044
+- name: 冷镦产品设计规范
+  content: 不可产生内凹形状(无法脱模)。镦锻边缘不得过于尖锐。杆部台阶必须带圆角过渡。头部与杆部连接处必须设圆角(对工具寿命和产品应力集中都关键)。
+  category: 模具设计
+  source: BK-007 Chapter 7 Cold Heading (Beadle 1971)
+  priority: 强制
+  id: RULE-045
+- name: 冷镦经济性评估
+  content: 冷镦件变动成本:材料50%+模具25%+人工/维保25%。几乎100%材料利用率。产品能否经济冷镦的关键因素往往是模具成本。设备规格2mm~100mm线径。
+  category: 工艺参数
+  source: BK-007 Chapter 7 Cold Heading (Beadle 1971)
+  priority: 推荐
+  id: RULE-046
+- name: 变形热效应利用
+  content: 冷镦过程变形热可使工件温度超过250°C。此热效应可用于辅助难成形问题(多工位转移机上尤有效)。但对某些低碳钢,高温+特定应变速率下可能引发剪切开裂。
+  category: 工艺参数
+  source: BK-007 Chapter 7 Cold Heading (Beadle 1971)
+  priority: 推荐
+  id: RULE-047
+- name: 黄铜冷镦铜含量限制
+  content: 铜含量<70%的黄铜在冷镦时常见剪切开裂问题,仅适合最简单镦锻。铜/铝/镁及合金可冷镦,合金含量越高变形能力越差。非铁金属通常不超工具承载极限。
+  category: 工艺参数
+  source: BK-007 Chapter 7 Cold Heading (Beadle 1971)
+  priority: 强制
+  id: RULE-048
+materials:
+- id: MAT-001
+  name: ML08AL
+  category: 低碳冷镦钢
+  sigma_MPa: 200
+  max_deformation: 0.8
+  density: 7.85
+  typical_use:
+  - 螺母
+  - 螺栓
+  - 普通标准件
+  notes: 最常用低碳冷镦钢，成形性好
+- id: MAT-002
+  name: ML10AL
+  category: 低碳冷镦钢
+  sigma_MPa: 220
+  max_deformation: 0.8
+  density: 7.85
+  typical_use:
+  - 螺母
+  - 螺栓
+- id: MAT-003
+  name: ML15AL
+  category: 低碳冷镦钢
+  sigma_MPa: 280
+  max_deformation: 0.78
+  density: 7.85
+  typical_use:
+  - 螺母
+  - 螺栓
+- id: MAT-004
+  name: SWCH10A
+  category: 低碳冷镦钢
+  sigma_MPa: 220
+  max_deformation: 0.78
+  density: 7.85
+  typical_use:
+  - 标准件
+  notes: 日本牌号，等同ML10
+- id: MAT-005
+  name: SWCH12A
+  category: 低碳冷镦钢
+  sigma_MPa: 280
+  max_deformation: 0.76
+  density: 7.85
+  typical_use:
+  - 标准件
+- id: MAT-006
+  name: SWCH15A
+  category: 低碳冷镦钢
+  sigma_MPa: 300
+  max_deformation: 0.75
+  density: 7.85
+  typical_use:
+  - 标准件
+- id: MAT-007
+  name: SWCH45K
+  category: 中碳冷镦钢
+  sigma_MPa: 400
+  max_deformation: 0.7
+  density: 7.85
+  typical_use:
+  - 高强度螺栓
+  - 8.8级
+- id: MAT-008
+  name: ML35
+  category: 中碳冷镦钢
+  sigma_MPa: 350
+  max_deformation: 0.73
+  density: 7.85
+  typical_use:
+  - 螺栓
+  - 螺母
+- id: MAT-009
+  name: ML40Cr
+  category: 中碳合金钢
+  sigma_MPa: 550
+  max_deformation: 0.68
+  density: 7.85
+  typical_use:
+  - 套筒
+  - 螺母
+  - 高强度件
+  notes: 最常用中碳合金冷镦钢，需退火态(σs=550MPa)。反挤压冲头需阶梯式设计。
+- id: MAT-010
+  name: SCM435
+  category: 合金钢
+  sigma_MPa: 800
+  max_deformation: 0.7
+  density: 7.85
+  typical_use:
+  - 高强度螺母
+  - 10.9级螺栓
+  notes: 未经球化退火σs=800MPa，退火后σs=450MPa
+- id: MAT-011
+  name: SCM435_退火
+  category: 合金钢（退火态）
+  sigma_MPa: 450
+  max_deformation: 0.75
+  density: 7.85
+  typical_use:
+  - 高强度螺母
+  - 10.9级螺栓
+  notes: 球化退火后σs降至450MPa，成形性改善
+- id: MAT-012
+  name: SCM440
+  category: 合金钢
+  sigma_MPa: 850
+  max_deformation: 0.65
+  density: 7.85
+  typical_use:
+  - 极高强度螺栓
+  - 12.9级
+- id: MAT-013
+  name: 10B21
+  category: 硼钢
+  sigma_MPa: 300
+  max_deformation: 0.75
+  density: 7.85
+  typical_use:
+  - 冷镦螺母
+  - 淬透性好
+- id: MAT-014
+  name: 10B33
+  category: 硼钢
+  sigma_MPa: 420
+  max_deformation: 0.7
+  density: 7.85
+  typical_use:
+  - 高强度螺栓
+- id: MAT-015
+  name: '304'
+  category: 不锈钢
+  sigma_MPa: 520
+  max_deformation: 0.55
+  density: 7.93
+  typical_use:
+  - 不锈钢螺母
+  - 耐腐蚀件
+  notes: 冷镦困难，变形率低，冷镦力大
+- id: MAT-016
+  name: 304HC
+  category: 不锈钢
+  sigma_MPa: 480
+  max_deformation: 0.6
+  density: 7.93
+  typical_use:
+  - 冷镦专用不锈钢螺母
+  notes: 冷镦专用304，σs略低
+- id: MAT-017
+  name: '316'
+  category: 不锈钢
+  sigma_MPa: 550
+  max_deformation: 0.5
+  density: 8.0
+  typical_use:
+  - 高耐腐蚀件
+- id: MAT-018
+  name: 302HQ
+  category: 不锈钢
+  sigma_MPa: 450
+  max_deformation: 0.62
+  density: 7.93
+  typical_use:
+  - 冷镦专用不锈钢
+  - 含3.5%Cu
+  notes: 含Cu改善冷镦性
+- id: MAT-019
+  name: H62黄铜
+  category: 铜合金
+  sigma_MPa: 150
+  max_deformation: 0.95
+  density: 8.5
+  typical_use:
+  - 装饰螺母
+  - 导电件
+  notes: 极好的冷镦性，变形率高达95%
+- id: MAT-020
+  name: 6061铝
+  category: 铝合金
+  sigma_MPa: 100
+  max_deformation: 0.95
+  density: 2.7
+  typical_use:
+  - 轻量化螺母
+  - 航空件
+  notes: 冷镦力最小，密度仅为钢的1/3
+- id: MAT-021
+  name: 20CrMnTi
+  category: 渗碳钢
+  sigma_MPa: 350
+  max_deformation: 0.7
+  density: 7.85
+  typical_use:
+  - 衬套
+  - 渗碳件
+  notes: 冷镦后渗碳处理，表面硬度高
+  source: CASE-009
+- id: MAT-022
+  name: 45#钢
+  category: 中碳钢
+  sigma_MPa: 380
+  max_deformation: 0.7
+  density: 7.85
+  typical_use:
+  - 套筒
+  - 螺栓
+  - 一般结构件
+  source: CASE-006/011
+- name: Cr12MoV
+  category: 冷作模具钢
+  sigma_MPa: 0
+  max_deformation: 0
+  density: 7.85
+  typical_use:
+  - 冷锻凹模
+  - 冲头
+  notes: HRC 58~62, 高耐磨性, 冷锻模具首选
+  id: MAT-023
+- name: W6Mo5Cr4V2
+  category: 高速钢
+  sigma_MPa: 0
+  max_deformation: 0
+  density: 8.1
+  typical_use:
+  - 冷挤冲头
+  - 高负荷模具
+  notes: HRC 62~66, 红硬性好
+  id: MAT-024
+- name: YG20
+  category: 硬质合金
+  sigma_MPa: 0
+  max_deformation: 0
+  density: 13.5
+  typical_use:
+  - 冷锻凹模镶块
+  notes: HRA 85~87, 必须用预应力圈(RULE-037)
+  id: MAT-025
+- name: 60Si2Mn
+  category: 弹簧钢
+  sigma_MPa: 0
+  max_deformation: 0
+  density: 7.85
+  typical_use:
+  - 预应力圈外层
+  - 模套
+  notes: HRC 42~48 (RULE-034)
+  id: MAT-026
+- name: 5CrNiMo
+  category: 热作模具钢
+  sigma_MPa: 0
+  max_deformation: 0
+  density: 7.85
+  typical_use:
+  - 预应力圈中层
+  - 温锻模具
+  notes: HRC 42~44 (RULE-034)
+  id: MAT-027
+machines:
+- id: MCH-001
+  name: CNP-276S
+  maker: 春日机械 (CHUN ZU)
+  stations: 6
+  max_force_tons: 730
+  max_cut_dia: 41.0
+  max_cut_len: 160.0
+  punch_stroke: 45.0
+  die_stroke: 165.0
+  punch_dia: 138.0
+  die_dia: 178.0
+  die_pitch: 190.0
+  max_speed: 60
+  clutch_pressure: 79-82 kg/cm² (≈7.7-8.0MPa)
+  feed_pressure: 3-5 kg/cm² (≈0.3-0.5MPa)
+  dimensions: 9030×4400×3515mm
+  power: AC380V
+  notes: 主力机型，6工位，最大730吨。离合器气压曾发现代码中10倍偏差已修正。
+  manual: 144页扫描版，春日机械工业股份有限公司
+- id: MCH-002
+  name: CNP-206S
+  maker: 春日机械 (CHUN ZU)
+  stations: 6
+  max_force_tons: 390
+  max_cut_dia: 30.0
+  max_cut_len: 120.0
+  punch_stroke: 35.0
+  die_stroke: 120.0
+  max_speed: 80
+- id: MCH-003
+  name: CNP-306S
+  maker: 春日机械 (CHUN ZU)
+  stations: 6
+  max_force_tons: 560
+  max_cut_dia: 36.0
+  max_cut_len: 140.0
+  punch_stroke: 40.0
+  die_stroke: 145.0
+  max_speed: 70
+- id: MCH-004
+  name: CNP-416S
+  maker: 春日机械 (CHUN ZU)
+  stations: 4
+  max_force_tons: 200
+  max_cut_dia: 20.0
+  max_cut_len: 80.0
+  punch_stroke: 25.0
+  die_stroke: 90.0
+  max_speed: 100
+  notes: 4工位小机型，适合M12以下
+- id: MCH-005
+  name: DBF-254S
+  maker: 国民机械 (Nedschroef)
+  stations: 4
+  max_force_tons: 450
+  max_cut_dia: 28.0
+  max_cut_len: 110.0
+  max_speed: 70
+- id: MCH-006
+  name: DBP-205L
+  maker: 国民机械 (Nedschroef)
+  stations: 5
+  max_force_tons: 350
+  max_cut_dia: 25.0
+  max_cut_len: 100.0
+  max_speed: 75
+- id: MCH-007
+  name: CBP-206I
+  maker: 春日机械 (CHUN ZU)
+  stations: 6
+  max_force_tons: 450
+  max_cut_dia: 35.0
+  max_cut_len: 140.0
+  punch_stroke: 38.0
+  die_stroke: 140.0
+  punch_dia: 120.0
+  die_dia: 160.0
+  die_pitch: 170.0
+  max_speed: 70
+references:
+- id: REF-001
+  title: 《多工位冷镦机——原理、构造与控制》
+  authors: 刘永华、杨超珍、徐家峰、邵磊
+  publisher: 机械工业出版社
+  year: 2025
+  isbn: 978-7-111-78414-2
+  pages: 174
+  notes: 谭建荣院士作序，填补国内空白。10章完整覆盖。
+  chapter_summary:
+    ch1: 绪论 — 冷镦机发展概况
+    ch2: 传动系统 — 动力传递路径
+    ch3: 曲轴滑块机构 — 冲头运动规律
+    ch4: 坯料整备系统 — 送料、切料、夹持
+    ch5: 夹钳传送机构 — 工位间物料搬运
+    ch6: 成形系统 — 各工位模具结构与动作
+    ch7: 润滑和冷却系统 — 模具冷却与润滑
+    ch8: 气动系统 — 气缸控制逻辑
+    ch9: 电气控制系统 — PLC与自动化
+    ch10: 冷成形设备的新技术和新工艺
+  core_chain: 送料→切料→夹钳传送→各工位成形→出件
+  cycle: 曲轴每转一圈完成一个工作循环
+  timing: 各工位动作时序由凸轮控制，必须严格同步
+  key_params:
+    punch_die_clearance: 0.05-0.15mm
+    punch_stroke: 由曲轴偏心距决定
+- id: REF-002
+  title: '《Cold and Hot Forging: Fundamentals and Applications》'
+  editor: Taylan Altan
+  publisher: ASM International
+  year: 2005
+  isbn: 0-87170-805-1
+  pages: 341
+- id: REF-003
+  title: 'ASM Handbook Vol.14A: Metalworking: Bulk Forming'
+  publisher: ASM International
+  notes: 冷镦/冷挤/锻造权威参考
+- id: REF-004
+  title: CNP-276S 操作说明书
+  publisher: 春日机械工业股份有限公司 (CHUN ZU)
+  pages: 144
+  notes: 原厂说明书扫描版，离合器气压等关键参数出处
+pending:
+- id: PND-001
+  content: M27+级别螺母的胀方补偿0.25mm是否需要随材料调整？
+  status: 待验证
+  related_rules:
+  - RULE-022
+- id: PND-002
+  content: 不锈钢(304/316)冷镦是否需要预热？预热温度100-200°C是否有效？
+  status: 待验证
+  related_materials:
+  - MAT-015
+  - MAT-016
+  - MAT-017
+- id: PND-003
+  content: 反挤压冲头TiCN涂层寿命是否显著优于TiN？实测数据待收集
+  status: 待验证
+  related_rules:
+  - RULE-009
+- id: PND-004
+  content: 分段求积公式中的法兰环体积计算是否需要考虑过渡圆角？当前假设为直角台阶
+  status: 待验证
+  related_rules:
+  - RULE-008
+  notes: 直角假设在法兰厚度>5mm时误差<2%，可接受
+- content: 预冲大孔倍数：AI估算1.5×成品孔 vs 实测1.14×成品孔。建议按实测修正预冲大孔计算规则。
+  status: '已解决: process_calculator.py _distribute_hole() #4D预冲大孔倍数 1.5→1.15'
+  related_rules:
+  - RULE-007
+  related_cases:
+  - CASE-001
+  - CASE-013
+  notes: 技术图册数据(4星) vs AI推演数据(2星)，实测优先
+  id: PND-005
+  resolved_date: '2026-06-19'
+  resolution: 基于CASE-013(技术图册实测φ20/φ17.5=1.14)和BK-006附录25实例，修正为成品孔×1.15
+changelog:
+- version: '3.0'
+  date: '2026-06-19'
+  changes:
+  - 初始知识库迁移完成
+  - 12条案例 (来自23张工序图学习+项目实际输出)
+  - 22条规则 (SLI预置10条 + 17条经验教训合并去重)
+  - 22种材料 (来自process_calculator.py MATERIAL_SIGMA)
+  - 7种机器 (来自process_calculator.py MACHINES)
+  - 4条待验证假设
+  - 4条参考文献
+formulas:
+- id: FORM-001
+  name: 镦锻比
+  formula: S = h0 / d0
+  vars: h0=镦锻部分原始高度, d0=镦锻部分原始直径
+  source: BK-001
+- id: FORM-002
+  name: 高度方向变形程度
+  formula: ε = (h0-h1)/h0 × 100%
+  vars: h0=镦粗前高度, h1=镦粗后高度
+  source: BK-001
+- id: FORM-003
+  name: 断面缩减率
+  formula: εF = (F0-F1)/F0 × 100%
+  vars: F0=变形前截面积, F1=变形后截面积
+  source: BK-001
+- id: FORM-004
+  name: 反挤压断面缩减率
+  formula: εF = d1²/d0² × 100%
+  vars: d1=凸模直径, d0=凹模内径
+  source: BK-001
+- id: FORM-005
+  name: 对数变形量
+  formula: φ = ln(F0/F1) = ln(h0/h1)
+  vars: F0/F1=截面积比, h0/h1=高度比
+  source: BK-001
+- id: FORM-006
+  name: Gubkin冷锻力
+  formula: P = γ·Z·σs*·(1+μ·d/(3h))·F
+  vars: γ=受力特征系数, Z=形状系数, σs*=实际变形抗力, μ=摩擦系数, d=头部直径, h=头部高度, F=投影面积
+  source: BK-002
+- id: FORM-007
+  name: 自由镦粗单位压力
+  formula: p = σb×(1+μd/3h)
+  vars: σb=抗拉强度, μ=摩擦系数(一般0.1)
+  source: BK-002
+- id: FORM-008
+  name: 钢冷挤压成形力
+  formula: F = Zm·np·K·σb·A
+  vars: Zm=模具形状系数, np=变形程度系数, K=安全系数(1.3), σb=抗拉强度, A=凸模截面积
+  source: BK-002
